@@ -80,8 +80,10 @@ document.addEventListener('visibilitychange',()=>{
 // The fragment selects a film. Timestamps can be shared without loading a second player.
 const videos={
   'blue-hour':{title:'Blue Hour',poster:'train-cut',next:'episode-1',cta:'Watch the series'},
-  'episode-1':{title:'The Hidden Heir / EP 01',file:'heir-01',poster:'heir',next:'episode-2',cta:'Episode 02'},
-  'episode-2':{title:'The Hidden Heir / EP 02',file:'heir-02',poster:'call',next:'episode-1',cta:'Episode 01'}
+  'episode-1':{title:'The Hidden Heir / EP 01',file:'heir-01',poster:'heir',next:'episode-2',cta:'Episode 02',autoNext:true},
+  'episode-2':{title:'The Hidden Heir / EP 02',file:'heir-02',poster:'call',next:'episode-3',cta:'Episode 03',autoNext:true},
+  'episode-3':{title:'The Hidden Heir / EP 03',file:'heir-03',poster:'silk',next:'episode-4',cta:'Episode 04',autoNext:true},
+  'episode-4':{title:'The Hidden Heir / EP 04',file:'heir-04',poster:'question',duration:30,next:'episode-1',cta:'Replay series'}
 }
 const fragment=(id,t)=>'#'+id+(t>0?'?t='+Math.floor(t):'')
 let returnTo='', focusTarget, activeFilm, startAt=0
@@ -125,7 +127,8 @@ function screenFilm(id,t){
   film.play().catch(()=>{})
 }
 film.onended=()=>{
-  if(activeFilm==='episode-1')show('episode-2')
+  const current=videos[activeFilm]
+  if(current?.autoNext)show(current.next)
   else $('#next').focus()
 }
 film.onerror=()=>{if(activeFilm)$('#playNote').textContent='Playback failed. Please reopen the film.'}
@@ -164,7 +167,7 @@ function route(){
   if(concept.open&&!match)concept.close()
   all('.share').forEach(b=>b.innerHTML=icon('link')+' Copy link')
   if(Object.hasOwn(videos,id)){
-    const start=Number.isFinite(t)&&t>=0&&t<45.5?t:0
+    const start=Number.isFinite(t)&&t>=0&&t<(videos[id].duration??45.5)?t:0
     if(activeFilm!==id||startAt!==start||!player.open)screenFilm(id,start)
   }else if(match)openConcept(match)
   else{
