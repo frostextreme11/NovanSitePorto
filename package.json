@@ -1,0 +1,10 @@
+{
+  "name": "novan-portfolio",
+  "private": true,
+  "scripts": {
+    "sync:github": "node sync-github.mjs",
+    "build": "node build.mjs",
+    "start": "node preview.mjs",
+    "dev": "node preview.mjs"
+  }
+}

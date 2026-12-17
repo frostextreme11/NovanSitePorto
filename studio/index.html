@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en" data-type="service">
+<head>
+<meta charset="utf-8">
+<meta name="page-type" content="service"><meta name="site-kind" content="other">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Novan Aditya — AI Filmmaker & Video Editor | Novan Studio</title>
+<meta name="description" content="Watch The Hidden Heir and Blue Hour by Novan Aditya and explore his work in storyboarding, character design, video editing, custom ComfyUI workflows and local voice cloning.">
+<meta property="og:title" content="Novan Studio — AI Filmmaker & Video Editor">
+<meta property="og:image" content="train1672.webp">
+<link rel="icon" href="n.svg">
+<link rel="preload" href="../media/anton.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{document.documentElement.dataset.theme=localStorage.theme||'dark'}catch{}</script>
+<link rel="stylesheet" href="studio.css">
+<script defer src="films.js"></script>
+<script defer src="studio.js"></script>
+</head>
+<body>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><symbol id="i-play" viewBox="0 0 24 24"><path d="M6 3.8v16.4L20 12z" fill="currentColor"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14m8 0V5" stroke-width="4"/></symbol>
+<symbol id="i-right" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 1 1 11 3a8 8 0 0 0 10 10Z"/></symbol>
+<symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+<symbol id="i-mute" viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9Zm13 1 5 5m-5 0 5-5"/></symbol>
+<symbol id="i-sound" viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9Zm13 0q3 3 0 6m3-9q6 6 0 12"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="m9 15 6-6m-4-2 2-2a4.25 4.25 0 0 1 6 6l-2 2m-4 4-2 2a4.25 4.25 0 0 1-6-6l2-2"/></symbol>
+<symbol id="i-slider" viewBox="0 0 24 24"><path d="m8 8-4 4 4 4m8-8 4 4-4 4"/></symbol></svg>
+<a class="skip" href="#films">Skip to films</a>
+<main>
+<section id="screen" data-enter aria-label="Featured showreel">
+<header>
+<a class="brand" href="#screen"><img src="n.svg" width="50" height="32" alt="">Novan <b>Studio</b></a>
+<nav id="links" aria-label="Studio navigation">
+<a href="#screen" aria-current="location">Showreel</a><a href="#films">Films</a><a href="#process">Process</a><a href="#profile">Recruiter view</a><a class="dev" href="../">Developer <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+</nav>
+<div class="tools"><button id="theme" aria-label="Switch color theme"><svg class="ic" aria-hidden="true"><use href="#i-sun"/></svg><svg class="ic" aria-hidden="true"><use href="#i-moon"/></svg></button>
+<a class="pill hire" href="https://www.linkedin.com/in/novan-aditya-72643aa2">Hire me <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+<button id="menu" aria-label="Menu" aria-controls="links" aria-expanded="false"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+</header>
+<div class="backdrop">
+<video id="reel" muted autoplay loop playsinline preload="metadata" poster="train-cut.webp" aria-label="Blue Hour, AI film showreel">
+<source media="(max-width: 760px)" src="blue-hour-mobile.mp4" type="video/mp4">
+<source src="blue-hour.mp4?v=2" type="video/mp4">
+</video>
+</div>
+<div class="heroMain">
+<div class="copy">
+<h1 class="label"><i class="pulse" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></i>Novan Aditya <b>/</b> AI Filmmaker &amp; Editor</h1>
+<h2><span>Blue</span> <span>Hour</span></h2>
+<div class="actions"><button class="pill primary" id="watch"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg> Watch showreel</button>
+<button id="sound" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-mute"/></svg> Sound off</button></div>
+</div>
+<a class="teaser" href="#films" aria-label="Explore The Hidden Heir, two episodes">
+<div><span class="label">New series</span><strong>The Hidden Heir</strong></div>
+<span class="teaser-art"><img src="heir.webp" alt="" width="1280" height="720"><svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></span>
+</a>
+</div>
+<div class="deck">
+<button id="pause" aria-label="Pause video"><svg class="ic" aria-hidden="true"><use href="#i-pause"/></svg></button>
+<time id="time">00:00</time>
+<div id="track">
+<div class="strip"></div>
+<div id="head"></div>
+<input id="seek" aria-label="Scrub Blue Hour in seconds" type="range" min="0" max="45.5" step="0.05" value="0">
+<div class="peek" hidden><div></div><span></span></div>
+</div>
+<time id="duration">00:45</time>
+<button id="expand" aria-label="Open cinema at current time"><svg class="ic" aria-hidden="true"><use href="#i-expand"/></svg></button>
+</div>
+</section>
+<section id="films" class="wrap">
+<div class="line label"><span>01 / Original series</span><span>Drama · 2 episodes</span></div>
+<div class="series-layout">
+<div class="series-info">
+<h2>The Hidden<br><em>Heir</em></h2>
+<p>At a Jakarta high school, everyone looks away when Rena humiliates Novan. Then Leona steps between them. What she says next changes everything.</p>
+<div class="metadata">Indonesian audio <b>·</b> English subtitles</div>
+<a class="pill primary" id="play-series" href="#episode-1" aria-label="Play full series from the start of episode 1, 1 minute 30 seconds"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Play full series <time datetime="PT1M30S">01:30</time></a>
+<div class="episodes">
+<a href="#episode-1" class="episode"><span class="poster"><img loading="lazy" src="spill.webp" alt=""><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg></span><span><small class="label">Episode 01</small><strong>The Wrong Boy</strong></span><time>00:45</time><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+<a href="#episode-2" class="episode"><span class="poster"><img loading="lazy" src="call.webp" alt=""><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg></span><span><small class="label">Episode 02</small><strong>Dad Knows</strong></span><time>00:45</time><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+</div>
+</div>
+<div class="cast">
+<div class="cast-label"><h3>Meet the cast</h3><span>Pick a character</span></div>
+<div class="portraits">
+<button aria-label="Novan Aditya" aria-pressed="false" data-ep="1" data-time="18" data-full="Novan Aditya"><img src="novan.webp" loading="lazy" alt=""><span>Novan</span></button>
+<button aria-label="Rena Felicia" aria-pressed="false" data-ep="1" data-time="2" data-full="Rena Felicia"><img src="rena.webp" loading="lazy" alt=""><span>Rena</span></button>
+<button aria-label="Leona Kanza" aria-pressed="true" data-ep="1" data-time="23" data-full="Leona Kanza"><img src="leona.webp" loading="lazy" alt=""><span>Leona</span></button>
+<button aria-label="Handoko" aria-pressed="false" data-ep="2" data-time="22" data-full="Handoko"><img src="handoko.webp" loading="lazy" alt=""><span>Handoko</span></button>
+</div>
+<div class="bio"><div aria-live="polite"><strong>Leona Kanza</strong><p>Novan’s older stepsister hides her concern behind a sharp tongue.</p></div>
+<button id="moment"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg> Play character scene</button></div>
+</div>
+</div>
+</section>
+<section class="wrap" id="process">
+<div class="line label"><span>02 / Inside the edit</span><span>Blue Hour</span></div>
+<h2>Concept to cut</h2>
+<div class="compare-layout">
+<div class="wipe">
+<img loading="lazy" class="after" src="train-cut.webp" alt="Frame from the finished film">
+<img loading="lazy" class="before" src="train800.webp" alt="Original concept image">
+<span class="label">Concept</span><span class="label">Final frame</span>
+<div class="divider"><i><svg class="ic" aria-hidden="true"><use href="#i-slider"/></svg></i></div>
+<input type="range" id="split" aria-label="Show more of the original concept" min="0" max="100" value="48">
+</div>
+<div class="compare-copy">
+<div class="switch"><button aria-pressed="true">01 &nbsp; Drama</button><button aria-pressed="false">02 &nbsp; Product</button></div>
+<div aria-live="polite"><h3>Last Train</h3><p>Drag across the window to see how the portrait became a moving shot. The rain stays in focus just long enough to delay the first look at her face.</p></div>
+<button class="pill primary" id="viewCut"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg> Watch scene</button>
+</div>
+</div>
+<div class="row"><h3>Concept archive</h3><div id="filters" aria-label="Filter concepts"></div></div>
+<div id="grid"></div>
+</section>
+<section class="wrap" id="profile" aria-labelledby="name">
+<div class="line label"><span>03 / Recruiter view</span><span>Creative &amp; technical</span></div>
+<div class="intro">
+<div><h2 id="name">Novan Aditya</h2>
+<h3>AI Filmmaker &amp; Video Editor</h3></div>
+<p>I take short dramas, product films and UGC-style ads from storyboard to final cut. I also build custom ComfyUI workflows so a team can reuse character references, change a product shot or test a new opening without rebuilding the whole sequence.</p>
+</div>
+<div class="cue-head"><h3>Inside Blue Hour</h3><small>Play from a scene</small></div>
+<div class="cues">
+<button data-start="0"><span><img loading="lazy" src="cue-1.webp?v=2" alt=""><small>▶ 00:00</small></span>Character &amp; mood</button>
+<button data-start="5"><span><img loading="lazy" src="cue-9.webp?v=2" alt=""><small>▶ 00:05</small></span>Action pacing</button>
+<button data-start="23"><span><img loading="lazy" src="cue-25.webp?v=2" alt=""><small>▶ 00:23</small></span>Product reveal</button>
+<button data-start="28"><span><img loading="lazy" src="cue-29.webp?v=2" alt=""><small>▶ 00:28</small></span>UGC demonstration</button>
+<button data-start="39"><span><img loading="lazy" src="cue-41.webp?v=2" alt=""><small>▶ 00:39</small></span>Emotional payoff</button>
+</div>
+<div class="skills">
+<div><small>01 / Pre-production</small><h3>Story &amp; character design</h3>
+<p>I turn a brief into a script, storyboard and shot list. I design character references, wardrobe, props and locations to keep details consistent across shots.</p></div>
+<div><small>02 / Production</small><h3>Image &amp; video generation</h3>
+<p>I use Higgsfield, Google Flow and ComfyUI to explore framing, lighting and camera movement. My toolkit includes MiniMax H3, LTX 2.5, Krea 3 and Ideogram 4.</p></div>
+<div><small>03 / Workflow engineering</small><h3>Custom ComfyUI workflows</h3>
+<p>I build node graphs from scratch and optimize existing workflows. I separate reusable steps from shot-specific settings so I can refine a scene while keeping its visual references intact.</p></div>
+<div><small>04 / Post-production</small><h3>Voice, sound &amp; editing</h3>
+<p>I run voice cloning locally and edit dialogue, music and sound effects to the picture. For paid social, I draw on my Meta Ads and Google Ads experience to cut alternate hooks for testing.</p></div>
+</div>
+<div class="actions contact"><a class="pill primary" href="https://www.linkedin.com/in/novan-aditya-72643aa2">Contact on LinkedIn ↗</a><a href="#episode-1">Watch The Hidden Heir ↗</a></div>
+</section>
+
+</main>
+<footer><a href="../"><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg> Developer portfolio</a><a href="#screen">Back to top ↑</a></footer>
+<dialog id="player" aria-labelledby="playing">
+<div class="player-head"><strong id="playing"></strong><button class="share"><svg class="ic" aria-hidden="true"><use href="#i-link"/></svg> Copy link</button><button class="close" aria-label="Close player"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+<video id="film" controls playsinline preload="none"></video>
+<div class="player-foot"><span id="playNote"></span><button id="next"></button></div>
+</dialog>
+<dialog id="concept" aria-labelledby="title">
+<button class="close" aria-label="Close project">×</button>
+<div id="media"></div>
+<article><small id="meta"></small><h2 id="title"></h2><p id="brief"></p>
+<h3>Shot list</h3><ol></ol><h3>Editing notes</h3><p id="notes"></p>
+<button class="pill primary share" id="copyLink">Copy project link ↗</button></article>
+</dialog>
+</body></html>

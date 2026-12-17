@@ -1,0 +1,37 @@
+# Dependencies and generated output
+node_modules/
+/dist/
+/.vercel/
+/coverage/
+/.cache/
+# The build generates this script from the tracked JSON fallback.
+/github-snapshot.js
+
+# Private production materials, local previews and exports.
+# Keep the published MP4 and VTT files under studio/ in Git.
+/production/
+/*-preview.mp4
+/*.zip
+/QA.md
+
+# Local credentials and environment
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+.npmrc
+
+# Local tools, logs and editor state
+.taste-skill/
+.codegraph/
+.cursor/
+.idea/
+.vscode/
+*.log
+*.swp
+.DS_Store
+Thumbs.db
+Desktop.ini
