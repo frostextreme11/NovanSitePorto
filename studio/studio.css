@@ -185,7 +185,23 @@ article h2{margin:14px 0;font-size:clamp(42px,5vw,80px)}
 article h3,article .share{margin:24px 0 9px}
 ol{padding-left:24px}
 li::marker{color:var(--blue)}
+#ugc{min-height:auto}
+.ugc-layout{display:grid;grid-template-columns:24% minmax(0,1fr);gap:4%;align-items:center}
+.ugc-info h2{font-size:clamp(56px,6vw,110px)}
+.ugc-info p{margin:20px 0 28px;max-width:45ch}
+.shorts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.5vw,24px)}
+.short{display:flex;position:relative;align-items:end;justify-content:space-between;gap:8px;isolation:isolate;aspect-ratio:9/16;border-radius:10px;overflow:hidden;padding:7%;color:white;background:#050910}
+.short img,.short:after{position:absolute;inset:0;z-index:-2;transition:transform .5s}
+.short:after{content:"";z-index:-1;background:linear-gradient(transparent 48%,#020816e8)}
+.short time{position:absolute;right:6%;top:4%;background:#040813b8;padding:4px 8px;border-radius:4px}
+.short-title strong{display:block;font-size:clamp(17px,1.6vw,30px);line-height:1.12;letter-spacing:-.04em;margin-top:5px}
+.short-title .label{color:#bedeff;font-size:10px}
+.short .ic{border:1px solid #ffffffa8;border-radius:50%;padding:9px;width:38px;height:38px}
+#player.vertical{width:min(96vw,460px)}
+#player.vertical #film{aspect-ratio:9/16;max-height:calc(94dvh - 130px)}
 @media(hover:hover){
+ .short:hover img{transform:scale(1.045)}
+ .short:hover .ic{background:#286cc9}
  nav a:hover,.teaser:hover,footer a:hover,.deck button:hover,#sound:hover,.episode:hover,.actions a:not(.pill):hover{color:var(--blue)}
  .teaser:hover img,.episode:hover img,#grid a:hover img,.cues button:hover img{transform:scale(1.06)}
  .teaser:hover .ic,.episode:hover .poster .ic{background:#286cc9}
@@ -198,6 +214,8 @@ li::marker{color:var(--blue)}
  .reveal.in{opacity:1;transform:none}
 }
 @media(max-width:1050px){
+ .ugc-layout{grid-template-columns:1fr;gap:28px}
+ .ugc-info p{max-width:65ch;margin:12px 0 20px}
  :root{--edge:4vw}
  .series-layout,.compare-layout{gap:4vw}
  .portraits [aria-pressed=true]{flex:3 1 0}
@@ -248,6 +266,9 @@ li::marker{color:var(--blue)}
  .peek{width:146px;left:clamp(-32px,calc(var(--hover) - 73px),100% - 114px)}
 }
 @media(max-width:700px),(max-aspect-ratio:4/5){
+ .shorts{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--edge);margin-inline:calc(-1 * var(--edge));padding:4px var(--edge) 12px;scrollbar-width:thin;scrollbar-color:var(--blue) transparent}
+ .short{flex:0 0 min(74vw,320px,39svh);min-width:220px;padding:18px;scroll-snap-align:start}
+ .short-title strong{font-size:22px}
  #screen{min-height:0;background:linear-gradient(145deg,#101f36,#040812 75%)}
  .backdrop{position:relative;flex:none;aspect-ratio:16/9;margin:0 calc(-1 * var(--edge));z-index:0;order:1}
  #reel{object-fit:contain}

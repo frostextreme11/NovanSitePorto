@@ -83,7 +83,11 @@ const videos={
   'episode-1':{title:'The Hidden Heir / EP 01',file:'heir-01',poster:'heir',next:'episode-2',cta:'Episode 02',autoNext:true},
   'episode-2':{title:'The Hidden Heir / EP 02',file:'heir-02',poster:'call',next:'episode-3',cta:'Episode 03',autoNext:true},
   'episode-3':{title:'The Hidden Heir / EP 03',file:'heir-03',poster:'silk',next:'episode-4',cta:'Episode 04',autoNext:true},
-  'episode-4':{title:'The Hidden Heir / EP 04',file:'heir-04',poster:'question',duration:30,next:'episode-1',cta:'Replay series'}
+  'episode-4':{title:'The Hidden Heir / EP 04',file:'heir-04',poster:'question',duration:30,next:'episode-5',cta:'Episode 05',autoNext:true},
+  'episode-5':{title:'The Hidden Heir / EP 05',file:'heir-05',poster:'heir-05',next:'episode-1',cta:'Replay series'},
+  'pet-hair':{title:'The Lint Test',file:'pet-hair',poster:'pet-hair',vertical:true,duration:15,next:'nextfit',cta:'NextFit',autoNext:true},
+  nextfit:{title:'NextFit',file:'nextfit',poster:'nextfit',vertical:true,duration:15,next:'grandma',cta:'Next ad',autoNext:true},
+  grandma:{title:'Grandma’s Instagram',file:'grandma',poster:'grandma',vertical:true,duration:10,next:'pet-hair',cta:'Replay ads'}
 }
 const fragment=(id,t)=>'#'+id+(t>0?'?t='+Math.floor(t):'')
 let returnTo='', focusTarget, activeFilm, startAt=0
@@ -108,12 +112,13 @@ function screenFilm(id,t){
   activeFilm=id
   startAt=t
   $('#playing').textContent=v.title
-  $('#playNote').textContent=v.file?'Indonesian · English CC':'AI showreel · 00:45'
+  player.classList.toggle('vertical',!!v.vertical)
+  $('#playNote').textContent=v.vertical?'UGC · English CC':v.file?'Indonesian · English CC':'AI showreel · 00:45'
   $('#next').innerHTML=v.cta+' '+icon('right')
   film.poster=v.poster+'.webp'
   if(v.file){
     const sub=document.createElement('track')
-    sub.kind='subtitles'
+    sub.kind=v.vertical?'captions':'subtitles'
     sub.label='English'
     sub.srclang='en'
     sub.default=true
@@ -143,7 +148,7 @@ function linkFilm(a){
     show(a.getAttribute('href').slice(1))
   })
 }
-for(const link of all('#play-series,.episode,.contact a[href^="#"]'))linkFilm(link)
+for(const link of all('#play-series,.episode,#ugc a,.contact a[href^="#"]'))linkFilm(link)
 // Pointer previews use compressed contact sheets. Only an explicit play loads the MP4.
 for(const [index,row] of all('.episode').entries()){
   const poster=row.querySelector('.poster')
@@ -180,7 +185,7 @@ function route(){
 function closeFilm(){
   if(history.state?.studio&&returnTo)history.back()
   else{
-    const dest=activeFilm==='blue-hour'?'screen':activeFilm?'films':'process'
+    const dest=activeFilm==='blue-hour'?'screen':videos[activeFilm]?.vertical?'ugc':activeFilm?'films':'process'
     history.replaceState(null,'',location.pathname+location.search+'#'+dest)
     route()
     $('#'+dest).scrollIntoView({behavior:'instant'})
@@ -294,7 +299,7 @@ if(!reduced.matches){
       enter.unobserve(e.target)
     }
   },{rootMargin:'0px 0px 40px'})
-  for(const el of all('.series-info,.cast,.compare-layout,.intro,.skills>div,.cues')){
+  for(const el of all('.series-info,.cast,.ugc-layout,.compare-layout,.intro,.skills>div,.cues')){
     el.classList.add('reveal')
     enter.observe(el)
   }
