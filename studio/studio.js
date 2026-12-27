@@ -85,10 +85,37 @@ const videos={
   'episode-3':{title:'The Hidden Heir / EP 03',file:'heir-03',poster:'silk',next:'episode-4',cta:'Episode 04',autoNext:true},
   'episode-4':{title:'The Hidden Heir / EP 04',file:'heir-04',poster:'question',duration:30,next:'episode-5',cta:'Episode 05',autoNext:true},
   'episode-5':{title:'The Hidden Heir / EP 05',file:'heir-05',poster:'heir-05',next:'episode-1',cta:'Replay series'},
-  'pet-hair':{title:'The Lint Test',file:'pet-hair',poster:'pet-hair',vertical:true,duration:15,next:'nextfit',cta:'NextFit',autoNext:true},
-  nextfit:{title:'NextFit',file:'nextfit',poster:'nextfit',vertical:true,duration:15,next:'grandma',cta:'Next ad',autoNext:true},
-  grandma:{title:'Grandma’s Instagram',file:'grandma',poster:'grandma',vertical:true,duration:10,next:'pet-hair',cta:'Replay ads'}
 }
+// Card order is the playlist. Only the selected ad loads its media.
+const rail=$('.shorts'), ads=all('.short')
+ads.forEach((card,i)=>{
+  const file=card.hash.slice(1)
+  const autoNext=i<ads.length-1
+  videos[file]={
+    title:card.querySelector('strong').textContent,file,poster:file,vertical:true,
+    duration:Number(card.querySelector('time').getAttribute('datetime').slice(2,-1)),
+    next:ads[(i+1)%ads.length].hash.slice(1),autoNext,
+    cta:autoNext?'Next ad':'Replay ads',position:i+1
+  }
+})
+function updateRail(){
+  const step=ads[1].offsetLeft-ads[0].offsetLeft
+  if(!step)return
+  const start=Math.round(rail.scrollLeft/step)
+  const count=Math.max(1,Math.round(rail.clientWidth/step))
+  $('#ad-range').textContent=(start+1)+(count>1?'–'+Math.min(ads.length,start+count):'')+' / '+ads.length
+  $('#ad-prev').disabled=rail.scrollLeft<2
+  $('#ad-next').disabled=rail.scrollLeft+rail.clientWidth>=rail.scrollWidth-2
+}
+function moveRail(direction){
+  const step=ads[1].offsetLeft-ads[0].offsetLeft
+  rail.scrollBy({left:direction*step*Math.max(1,Math.round(rail.clientWidth/step)),behavior:reduced.matches?'instant':'smooth'})
+}
+$('#ad-prev').onclick=()=>moveRail(-1)
+$('#ad-next').onclick=()=>moveRail(1)
+rail.addEventListener('scroll',updateRail,{passive:true})
+window.addEventListener('resize',updateRail)
+updateRail()
 const fragment=(id,t)=>'#'+id+(t>0?'?t='+Math.floor(t):'')
 let returnTo='', focusTarget, activeFilm, startAt=0
 function show(id,t=0){
@@ -113,7 +140,7 @@ function screenFilm(id,t){
   startAt=t
   $('#playing').textContent=v.title
   player.classList.toggle('vertical',!!v.vertical)
-  $('#playNote').textContent=v.vertical?'UGC · English CC':v.file?'Indonesian · English CC':'AI showreel · 00:45'
+  $('#playNote').textContent=v.vertical?v.position+' / '+ads.length+' · English CC':v.file?'Indonesian · English CC':'AI showreel · 00:45'
   $('#next').innerHTML=v.cta+' '+icon('right')
   film.poster=v.poster+'.webp'
   if(v.file){
