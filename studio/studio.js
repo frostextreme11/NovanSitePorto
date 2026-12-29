@@ -291,7 +291,7 @@ for(const f of films){
   const card=document.createElement('a')
   card.href='#'+f.id
   card.dataset.category=f.category
-  card.innerHTML='<img loading="lazy" src="'+f.id+'800.webp" alt=""><small class="label">'+f.category+' / '+(f.video?'Film':'Concept')+'</small><h3>'+f.title+'</h3>'+icon('arrow')
+  card.innerHTML='<img loading="lazy" src="'+(f.poster||videos[f.play]?.poster||f.id+'800')+'.webp" alt=""><small class="label">'+f.category+' / '+f.status+'</small><h3>'+f.title+'</h3>'+icon('arrow')
   $('#grid').append(card)
   linkFilm(card)
 }
@@ -306,17 +306,15 @@ for(const label of ['All',...new Set(films.map(f=>f.category))]){
   $('#filters').append(button)
 }
 function openConcept(f){
-  const media=document.createElement(f.video?'video':'img')
-  if(f.video){
-    media.controls=media.playsInline=media.muted=true
-    media.poster=f.id+'800.webp'
-    media.src=f.video
-  }else{
-    media.alt=f.title+' concept still'
-    media.src=f.id+'1672.webp'
-  }
+  const media=document.createElement('img')
+  media.alt=f.title
+  media.src=(videos[f.play]?.poster||f.id+'1672')+'.webp'
   $('#media').replaceChildren(media)
-  $('#meta').textContent=[f.category,f.format,f.video?'Film':'AI concept still'].join(' / ')
+  const play=$('#play-project')
+  play.hidden=!f.play
+  play.onclick=f.play?()=>show(f.play,f.start||0):null
+  play.innerHTML=icon('play')+(f.play==='blue-hour'?'Watch scene':f.category==='Drama'?'Play series':'Watch ad')
+  $('#meta').textContent=[f.category,f.format,f.status].join(' / ')
   $('#title').textContent=f.title
   $('#brief').textContent=f.description
   $('#notes').textContent=f.edit
