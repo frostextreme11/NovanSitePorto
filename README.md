@@ -28,7 +28,7 @@ Type help in the terminal. It is a local command palette with an allowlist, neve
 
 ## AI Studio
 
-The Blue Hour hero uses muted inline playback. The Hidden Heir episodes use /studio/#episode-1 through /studio/#episode-5 with optional start times such as /studio/#episode-4?t=17. Play full series starts at episode 1 and stops after episode 5. The vertical ad collection at /studio/#ugc plays 21 ads in the order of the .short links in studio/index.html. Each fragment matches the MP4 and WebP basename. Cards with data-captioned have embedded English captions and skip the external VTT track. Their English WebVTT files sit alongside the MP4s. Serve VTT as text/vtt and enable MP4 range requests. The portrait buttons, preview strips and captions are timed to the current edits.
+The Blue Hour hero uses muted inline playback. The Hidden Heir episodes use /studio/#episode-1 through /studio/#episode-5 with optional start times such as /studio/#episode-4?t=17. Play full series starts at episode 1 and stops after episode 5. The vertical ad collection at /studio/#ugc plays 20 ads in the order of the .short links in studio/index.html. Each fragment matches the MP4 and WebP basename. Cards with data-captioned have embedded English captions and skip the external VTT track. Their English WebVTT files sit alongside the MP4s. Serve VTT as text/vtt and enable MP4 range requests. The portrait buttons, preview strips and captions are timed to the current edits.
 
 Open /studio/ from the AI Studio link. The three initial entries are fictional concepts with AI stills. Edit studio/films.js to change the published copy and shot lists. Keep production prompts and private briefs outside studio/ because the build publishes the entire folder.
 
