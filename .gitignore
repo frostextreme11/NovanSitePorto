@@ -10,6 +10,7 @@ node_modules/
 # Private production materials, local previews and exports.
 # Keep the published MP4 and VTT files under studio/ in Git.
 /production/
+/.codex-attachments/
 /*-preview.mp4
 /*.zip
 /QA.md

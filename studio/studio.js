@@ -93,6 +93,7 @@ ads.forEach((card,i)=>{
   const autoNext=i<ads.length-1
   videos[file]={
     title:card.querySelector('strong').textContent,file,poster:file,vertical:true,
+    captioned:card.hasAttribute('data-captioned'),
     duration:Number(card.querySelector('time').getAttribute('datetime').slice(2,-1)),
     next:ads[(i+1)%ads.length].hash.slice(1),autoNext,
     cta:autoNext?'Next ad':'Replay ads',position:i+1
@@ -146,10 +147,10 @@ function screenFilm(id,t){
   startAt=t
   $('#playing').textContent=v.title
   player.classList.toggle('vertical',!!v.vertical)
-  $('#playNote').textContent=v.vertical?v.position+' / '+ads.length+' · English CC':v.file?'Indonesian · English CC':'AI showreel · 00:45'
+  $('#playNote').textContent=v.vertical?v.position+' / '+ads.length+(v.captioned?' · AI spec ad':' · English CC'):v.file?'Indonesian · English CC':'AI showreel · 00:45'
   $('#next').innerHTML=v.cta+' '+icon('right')
   film.poster=v.poster+'.webp'
-  if(v.file){
+  if(v.file&&!v.captioned){
     const sub=document.createElement('track')
     sub.kind=v.vertical?'captions':'subtitles'
     sub.label='English'
