@@ -190,7 +190,7 @@ article h2{margin:14px 0;font-size:clamp(42px,5vw,80px)}
 article h3,article .share{margin:24px 0 9px}
 ol{padding-left:24px}
 li::marker{color:var(--blue)}
-#ugc{min-height:auto}
+#commercials,#ugc{min-height:auto}
 .ugc-layout{display:grid;grid-template-columns:24% minmax(0,1fr);gap:4%;align-items:center}
 .ugc-info h2{font-size:clamp(56px,6vw,110px)}
 .ugc-info p{margin:20px 0 28px;max-width:45ch}
@@ -198,7 +198,7 @@ li::marker{color:var(--blue)}
 .ad-nav button{width:44px;border:1px solid var(--rule);border-radius:50%;color:var(--blue)}
 .ad-nav button:disabled{opacity:.35;cursor:default}
 .ad-nav .label{min-width:90px;text-align:center}
-#ad-prev svg{transform:rotate(180deg)}
+#spot-prev svg,#ad-prev svg{transform:rotate(180deg)}
 .shorts{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 2 * var(--gap))/3);--gap:clamp(12px,1.5vw,24px);gap:var(--gap);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 .shorts::-webkit-scrollbar{display:none}
 .shorts .short{scroll-snap-align:start;width:100%}

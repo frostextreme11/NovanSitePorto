@@ -87,42 +87,45 @@ const videos={
   'episode-5':{title:'The Hidden Heir / EP 05',file:'heir-05',poster:'heir-05',next:'episode-1',cta:'Replay series'},
 }
 // Card order is the playlist. Only the selected ad loads its media.
-const rail=$('.shorts'), ads=all('.short')
-ads.forEach((card,i)=>{
-  const file=card.hash.slice(1)
-  const autoNext=i<ads.length-1
-  videos[file]={
-    title:card.querySelector('strong').textContent,file,poster:file,vertical:true,
-    captioned:card.hasAttribute('data-captioned'),
-    duration:Number(card.querySelector('time').getAttribute('datetime').slice(2,-1)),
-    next:ads[(i+1)%ads.length].hash.slice(1),autoNext,
-    cta:autoNext?'Next ad':'Replay ads',position:i+1
+for(const rail of all('.shorts')){
+  const section=rail.closest('section')
+  const ads=[...rail.querySelectorAll('.short')]
+  ads.forEach((card,i)=>{
+    const file=card.hash.slice(1)
+    const autoNext=i<ads.length-1
+    videos[file]={
+      title:card.querySelector('strong').textContent,file,poster:file,vertical:true,
+      captioned:card.hasAttribute('data-captioned'),
+      duration:Number(card.querySelector('time').getAttribute('datetime').slice(2,-1)),
+      next:ads[(i+1)%ads.length].hash.slice(1),autoNext,
+      cta:autoNext?'Next ad':'Replay ads',position:i+1,total:ads.length,section:section.id
+    }
+  })
+  function railPage(){
+    const step=ads[1].offsetLeft-ads[0].offsetLeft
+    const gap=step-ads[0].offsetWidth
+    const count=Math.max(1,Math.floor((rail.clientWidth+gap+2)/step))
+    return {step,count}
   }
-})
-function railPage(){
-  const step=ads[1].offsetLeft-ads[0].offsetLeft
-  const gap=step-ads[0].offsetWidth
-  const count=Math.max(1,Math.floor((rail.clientWidth+gap+2)/step))
-  return {step,count}
+  function updateRail(){
+    const {step,count}=railPage()
+    if(!step)return
+    const atEnd=rail.scrollLeft+rail.clientWidth>=rail.scrollWidth-2
+    const start=atEnd?Math.max(0,ads.length-count):Math.max(0,Math.round(rail.scrollLeft/step))
+    section.querySelector('[id$=range]').textContent=(start+1)+(count>1?'–'+Math.min(ads.length,start+count):'')+' / '+ads.length
+    section.querySelector('[id$=prev]').disabled=rail.scrollLeft<2
+    section.querySelector('[id$=next]').disabled=atEnd
+  }
+  function moveRail(direction){
+    const {step,count}=railPage()
+    rail.scrollBy({left:direction*step*count,behavior:reduced.matches?'instant':'smooth'})
+  }
+  section.querySelector('[id$=prev]').onclick=()=>moveRail(-1)
+  section.querySelector('[id$=next]').onclick=()=>moveRail(1)
+  rail.addEventListener('scroll',updateRail,{passive:true})
+  window.addEventListener('resize',updateRail)
+  updateRail()
 }
-function updateRail(){
-  const {step,count}=railPage()
-  if(!step)return
-  const atEnd=rail.scrollLeft+rail.clientWidth>=rail.scrollWidth-2
-  const start=atEnd?ads.length-count:Math.max(0,Math.round(rail.scrollLeft/step))
-  $('#ad-range').textContent=(start+1)+(count>1?'–'+Math.min(ads.length,start+count):'')+' / '+ads.length
-  $('#ad-prev').disabled=rail.scrollLeft<2
-  $('#ad-next').disabled=atEnd
-}
-function moveRail(direction){
-  const {step,count}=railPage()
-  rail.scrollBy({left:direction*step*count,behavior:reduced.matches?'instant':'smooth'})
-}
-$('#ad-prev').onclick=()=>moveRail(-1)
-$('#ad-next').onclick=()=>moveRail(1)
-rail.addEventListener('scroll',updateRail,{passive:true})
-window.addEventListener('resize',updateRail)
-updateRail()
 const fragment=(id,t)=>'#'+id+(t>0?'?t='+Math.floor(t):'')
 let returnTo='', focusTarget, activeFilm, startAt=0
 function show(id,t=0){
@@ -147,7 +150,7 @@ function screenFilm(id,t){
   startAt=t
   $('#playing').textContent=v.title
   player.classList.toggle('vertical',!!v.vertical)
-  $('#playNote').textContent=v.vertical?v.position+' / '+ads.length+(v.captioned?' · AI spec ad':' · English CC'):v.file?'Indonesian · English CC':'AI showreel · 00:45'
+  $('#playNote').textContent=v.vertical?v.position+' / '+v.total+(v.captioned?' · AI spec ad':' · English CC'):v.file?'Indonesian · English CC':'AI showreel · 00:45'
   $('#next').innerHTML=v.cta+' '+icon('right')
   film.poster=v.poster+'.webp'
   if(v.file&&!v.captioned){
@@ -182,7 +185,7 @@ function linkFilm(a){
     show(a.getAttribute('href').slice(1))
   })
 }
-for(const link of all('#play-series,.episode,#ugc a,.contact a[href^="#"]'))linkFilm(link)
+for(const link of all('#play-series,.episode,#ugc a,#commercials a,.contact a[href^="#"]'))linkFilm(link)
 // Pointer previews use compressed contact sheets. Only an explicit play loads the MP4.
 for(const [index,row] of all('.episode').entries()){
   const poster=row.querySelector('.poster')
@@ -219,7 +222,7 @@ function route(){
 function closeFilm(){
   if(history.state?.studio&&returnTo)history.back()
   else{
-    const dest=activeFilm==='blue-hour'?'screen':videos[activeFilm]?.vertical?'ugc':activeFilm?'films':'process'
+    const dest=activeFilm==='blue-hour'?'screen':videos[activeFilm]?.vertical?videos[activeFilm].section:activeFilm?'films':'process'
     history.replaceState(null,'',location.pathname+location.search+'#'+dest)
     route()
     $('#'+dest).scrollIntoView({behavior:'instant'})

@@ -48,9 +48,9 @@ const films = [
     edit:'The squeak keeps the dog in the scene even when the camera moves to the remaining treats.'
   },
   {
-    id:'coffee', title:'Before Nine', category:'UGC', format:'9:16', status:'Concept',
-    description:'With two minutes until his first call, a home barista tries to squeeze in an iced latte. The espresso machine finishes first.',
-    shots:['At 8:58, frame the coffee machine beside the meeting reminder.', 'Cut on the click, the ice and the espresso hitting milk.', 'At 9:00, he raises the glass. A colleague asks if he brought enough for everyone.'],
-    edit:'Use the meeting chime to interrupt the first sip. Match the glass lifting at the end to the opening toast for a loop.'
+    id:'coffee', title:'Before Nine', category:'Commercial', format:'9:16', status:'Spec ad', play:'before-nine',
+    description:'A morning coffee spot told from the kitchen counter, with a creator speaking straight to camera.',
+    shots:['Open on the creator in natural window light.', 'Cut in close to the amber bottle and the iced coffee.', 'Return to the creator with the finished drink.'],
+    edit:'Keep the pace conversational and give the label a clean beat between cuts.'
   }
 ]
